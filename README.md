@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![aiogram](https://img.shields.io/badge/aiogram-3-2CA5E0?logo=telegram&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 Клиент записывается на свободное время за несколько нажатий,<br>
 а администратор сразу получает уведомление в Telegram.
@@ -62,11 +62,13 @@
 |---|---|
 | `bot.py` | код бота |
 | `requirements.txt` | список пакетов |
+| `.env.example` | образец настроек |
 | `.env` | **ваши** токен и ID (создаёте сами, никому не показывайте) |
 | `barbershop.db` | база с записями, создаётся сама при первом запуске |
+| [`LICENSE`](LICENSE) | лицензия MIT |
 | `1-service.jpg` … `6-today.jpg` | скриншоты для этого README |
 
-Все файлы лежат в одной папке. Бот ищет `.env` и создаёт базу рядом с `bot.py` по полному пути и пишет эти пути в консоль при запуске.
+Название папки может быть любым, главное — чтобы `bot.py` и `.env` лежали вместе. Бот ищет `.env` и создаёт базу рядом с `bot.py` по полному пути и пишет эти пути в консоль при запуске.
 
 ## 🔑 Файл `.env`
 
@@ -90,14 +92,14 @@ ADMIN_ID=123456789
 1. **Создайте бота** в **@BotFather**: `/newbot` → имя → логин (заканчивается на `bot`) → скопируйте токен.
 2. **Узнайте свой ID** у **@userinfobot**. Затем откройте своего бота и нажмите **Start**: иначе он не сможет писать вам уведомления.
 3. **Установите Pydroid 3** из Google Play.
-4. **Создайте папку** `barbershop_bot` во внутренней памяти (☰ → Save as → значок новой папки).
+4. **Создайте папку** для проекта во внутренней памяти (☰ → Save as → значок новой папки). Название любое, например `barbershop_bot`.
 5. **Сохраните в неё** `bot.py` и `.env` (текст в редактор → ☰ → Save as). Содержимое `.env` смотрите в разделе выше.
 6. **Установите пакеты:** ☰ → **Pip** → вкладка **Install** → по очереди `aiogram`, `python-dotenv`, `tzdata`.
 7. **Запустите:** откройте `bot.py` и нажмите жёлтую кнопку ▶. В консоли появится:
 
 ```text
-Файл .env: /storage/emulated/0/.../barbershop_bot/.env
-База данных: /storage/emulated/0/.../barbershop_bot/barbershop.db
+Файл .env: /storage/emulated/0/ваша_папка/.env
+База данных: /storage/emulated/0/ваша_папка/barbershop.db
 Бот запущен: @ваш_бот
 ```
 
@@ -131,7 +133,8 @@ python bot.py
 Если Pydroid не находит файлы, в начале `bot.py` впишите путь вручную:
 
 ```python
-PROJECT_DIR = Path("/storage/emulated/0/barbershop_bot")
+# путь к вашей папке, где лежат bot.py и .env
+PROJECT_DIR = Path("/storage/emulated/0/ваша_папка")
 ```
 
 ## 🗄 База данных
@@ -172,4 +175,4 @@ PROJECT_DIR = Path("/storage/emulated/0/barbershop_bot")
 
 ## 📄 Лицензия
 
-MIT
+Проект распространяется по лицензии [MIT](LICENSE).
